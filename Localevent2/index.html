@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="pageTitle">Bengaluru Utsav — Local Event & Festival Aggregator</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Tiro+Kannada&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Top notification banner -->
+<div id="notifBanner" class="notif-banner">
+  <i class="fa-solid fa-bell"></i>
+  <span id="notifText">🎉 Welcome to Bengaluru Utsav — Discover events across the city!</span>
+  <button id="notifClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo" data-section="home">
+      <i class="fa-solid fa-om logo-icon"></i>
+      <span id="logoText">Bengaluru <span class="logo-accent">Utsav</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-section="home"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a></li>
+      <li><a href="#" data-section="explore"><i class="fa-solid fa-compass"></i> <span data-i18n="nav_explore">Explore Events</span></a></li>
+      <li><a href="#" data-section="festivals"><i class="fa-solid fa-diya-lamp"></i> <span data-i18n="nav_festivals">Festivals</span></a></li>
+      <li><a href="#" data-section="calendar"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_calendar">Calendar</span></a></li>
+      <li><a href="#" data-section="saved"><i class="fa-solid fa-bookmark"></i> <span data-i18n="nav_saved">Saved</span></a></li>
+      <li><a href="#" data-section="submit"><i class="fa-solid fa-plus-circle"></i> <span data-i18n="nav_submit">Submit</span></a></li>
+      <li><a href="#" data-section="about"><i class="fa-solid fa-circle-info"></i> <span data-i18n="nav_about">About</span></a></li>
+      <li><a href="#" data-section="contact"><i class="fa-solid fa-envelope"></i> <span data-i18n="nav_contact">Contact</span></a></li>
+      <li><a href="#" data-section="admin"><i class="fa-solid fa-user-shield"></i> <span data-i18n="nav_admin">Admin</span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <!-- CITY SELECTOR -->
+      <div class="city-selector" id="citySelector">
+        <button class="city-btn" id="cityBtn">
+          <i class="fa-solid fa-location-dot"></i>
+          <span id="cityBtnText">Bengaluru</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="city-dropdown hidden" id="cityDropdown">
+          <div class="city-option" data-city="Bengaluru">
+            <i class="fa-solid fa-city"></i>
+            <div>
+              <strong>Bengaluru</strong>
+              <small>Silicon City of India</small>
+            </div>
+          </div>
+          <div class="city-option" data-city="Mysuru">
+            <i class="fa-solid fa-landmark"></i>
+            <div>
+              <strong>Mysuru</strong>
+              <small>Cultural Capital of Karnataka</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <select id="langSelect" class="lang-select" title="Language">
+        <option value="en">EN</option>
+        <option value="kn">ಕನ್ನಡ</option>
+      </select>
+      <button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <button id="userBtn" class="icon-btn" title="My account"><i class="fa-solid fa-user"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- User dropdown -->
+<div id="userDropdown" class="user-dropdown hidden">
+  <div id="userLoggedOut">
+    <p class="dd-title">Welcome, Guest</p>
+    <button class="btn btn-primary" id="openLoginBtn"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</button>
+  </div>
+  <div id="userLoggedIn" class="hidden">
+    <p class="dd-title"><i class="fa-solid fa-circle-user"></i> <span id="ddUserName">User</span></p>
+    <a href="#" data-section="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    <a href="#" data-section="saved"><i class="fa-solid fa-bookmark"></i> Saved Events</a>
+    <a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </div>
+</div>
+
+<!-- Login / Register modal -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-content auth-card">
+    <button class="modal-close" data-close><i class="fa-solid fa-xmark"></i></button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Login</button>
+      <button class="auth-tab" data-tab="register">Register</button>
+    </div>
+    <form id="loginForm" class="auth-form">
+      <h3>Welcome back</h3>
+      <label>Email <input type="email" id="loginEmail" required placeholder="you@example.com" /></label>
+      <label>Password <input type="password" id="loginPass" required placeholder="••••••••" /></label>
+      <button class="btn btn-primary" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+      <p class="auth-hint">Demo: <code>demo@utsav.com</code> / <code>Demo@123</code></p>
+    </form>
+    <form id="registerForm" class="auth-form hidden">
+      <h3>Create your account</h3>
+      <label>Full Name <input type="text" id="regName" required /></label>
+      <label>Email <input type="email" id="regEmail" required /></label>
+      <label>Phone <input type="tel" id="regPhone" required /></label>
+      <label>City
+        <select id="regCity" required>
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="Mysuru">Mysuru</option>
+        </select>
+      </label>
+      <label>Password <input type="password" id="regPass" required minlength="6" /></label>
+      <label>Interests (comma separated)
+        <input type="text" id="regInterests" placeholder="Music, Food, Sports" />
+      </label>
+      <button class="btn btn-primary" type="submit"><i class="fa-solid fa-user-plus"></i> Register</button>
+    </form>
+  </div>
+</div>
+
+<!-- Event details modal -->
+<div id="eventModal" class="modal hidden">
+  <div class="modal-content event-modal">
+    <button class="modal-close" data-close><i class="fa-solid fa-xmark"></i></button>
+    <div id="eventModalBody"></div>
+  </div>
+</div>
+
+<!-- Main content -->
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> <span id="heroBadge">Bengaluru's Cultural Heartbeat</span></span>
+        <h1 id="heroTitle">Discover Events, Celebrate Together.</h1>
+        <p id="heroSub">From tech summits to traditional festivals — find every event happening in your city.</p>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="heroSearch" placeholder="Search events, festivals, venues..." />
+          <select id="heroCity">
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mysuru">Mysuru</option>
+          </select>
+          <button class="btn btn-primary" id="heroSearchBtn"><i class="fa-solid fa-arrow-right"></i> <span data-i18n="hero_search">Search</span></button>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statEvents">0</strong><span data-i18n="stat_events">Events</span></div>
+          <div><strong id="statFestivals">0</strong><span data-i18n="stat_festivals">Festivals</span></div>
+          <div><strong id="statUsers">0</strong><span data-i18n="stat_users">Community Members</span></div>
+          <div><strong id="statOrganizers">0</strong><span data-i18n="stat_org">Organizers</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2><i class="fa-solid fa-th-large"></i> <span data-i18n="cat_title">Explore by Category</span></h2>
+          <p>Browse events across every tradition, taste and passion.</p>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Upcoming festivals -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2><i class="fa-solid fa-diya-lamp"></i> <span data-i18n="fest_title">Upcoming Festivals</span></h2>
+          <p>Mark your calendar for these vibrant celebrations.</p>
+        </div>
+        <div class="event-grid" id="festivalGrid"></div>
+      </div>
+    </section>
+
+    <!-- Trending -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2><i class="fa-solid fa-fire"></i> <span data-i18n="trend_title">Trending Local Events</span></h2>
+          <p>What the community is talking about this week.</p>
+        </div>
+        <div class="event-grid" id="trendingGrid"></div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2><i class="fa-solid fa-star"></i> <span data-i18n="feat_title">Featured Events</span></h2>
+          <p>Hand-picked experiences you don't want to miss.</p>
+        </div>
+        <div class="event-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="section" id="recommendSection">
+      <div class="container">
+        <div class="section-head">
+          <h2><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="rec_title">Recommended for You</span></h2>
+          <p id="recSubtitle">Based on your interests.</p>
+        </div>
+        <div class="event-grid" id="recommendGrid"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- EXPLORE -->
+  <section id="explore" class="page">
+    <div class="page-head">
+      <h1><i class="fa-solid fa-compass"></i> Explore Events</h1>
+      <p>Filter, search and discover everything happening around you.</p>
+    </div>
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label><i class="fa-solid fa-magnifying-glass"></i></label>
+          <input type="text" id="filterSearch" placeholder="Search events..." />
+        </div>
+        <div class="filter-group">
+          <select id="filterCategory">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <input type="date" id="filterDate" />
+        </div>
+        <div class="filter-group">
+          <select id="filterEntry">
+            <option value="">Any Entry</option>
+            <option value="free">Free</option>
+            <option value="paid">Paid</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <select id="filterTime">
+            <option value="">Any Time</option>
+            <option value="today">Today</option>
+            <option value="weekend">This Weekend</option>
+            <option value="upcoming">Upcoming</option>
+          </select>
+        </div>
+        <button class="btn btn-outline" id="clearFilters"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+      </div>
+      <p class="filter-count"><span id="resultCount">0</span> events found in <strong id="filterCityLabel">Bengaluru</strong></p>
+      <div class="event-grid" id="exploreGrid"></div>
+    </div>
+  </section>
+
+  <!-- FESTIVALS -->
+  <section id="festivals" class="page">
+    <div class="page-head">
+      <h1><i class="fa-solid fa-diya-lamp"></i> Festivals</h1>
+      <p>Celebrate the spirit of Karnataka's rich cultural tapestry.</p>
+    </div>
+    <div class="container">
+      <div class="event-grid" id="festivalsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="calendar" class="page">
+    <div class="page-head">
+      <h1><i class="fa-solid fa-calendar-days"></i> Event Calendar</h1>
+      <p>See what's happening on any day of the month.</p>
+    </div>
+    <div class="container">
+      <div class="calendar-wrap">
+        <div class="calendar-head">
+          <button class="icon-btn" id="prevMonth"><i class="fa-solid fa-chevron-left"></i></button>
+          <h2 id="calMonthLabel">Month Year</h2>
+          <button class="icon-btn" id="nextMonth"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+      <div class="day-events" id="dayEvents">
+        <h3><i class="fa-solid fa-calendar-check"></i> Select a date to see events</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVED -->
+  <section id="saved" class="page">
+    <div class="page-head">
+      <h1><i class="fa-solid fa-bookmark"></i> Saved Events</h1>
+      <p>Your personal collection of events you love.</p>
+    </div>
+    <div class="container">
+      <div class="event-grid" id="savedGrid"></div>
+      <p id="noSaved" class="empty-state hidden"><i class="fa-regular fa-bookmark"></i> No saved events yet. Browse and bookmark your favourites!</p>
+    </div>
+  </section>
+
+  <!-- SUBMIT -->
+  <section id="submit" class="page">
+    <div class="page-head">
+      <h1><i class="fa-solid fa-plus-circle"></i> Submit an Event</h1>
+      <p>Organising something wonderful? Share it with the community.</p>
+    </div>
+    <div class="container">
+      <form id="submitForm" class="form-card">
+        <div class="form-grid">
+          <label>Event Name *<input type="text" name="name" required /></label>
+          <label>Organizer Name *<input type="text" name="organizer" required /></label>
+          <label>Contact Number *<input type="tel" name="contact" required /></label>
+          <label>Category *
+            <select name="category" required id="submitCategory"></select>
+          </label>
+          <label>City *
+            <select name="city" required>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mysuru">Mysuru</option>
+            </select>
+          </label>
+          <label>Date *<input type="date" name="date" required /></label>
+          <label>Time *<input type="time" name="time" required /></label>
+          <label>Venue *<input type="text" name="venue" required /></label>
+          <label>Entry Fee<input type="text" name="fee" placeholder="Free or ₹500" /></label>
+          <label>Image URL<input type="url" name="image" placeholder="https://..." /></label>
+          <label>Registration Link<input type="url" name="regLink" placeholder="https://..." /></label>
+        </div>
+        <label>Description *<textarea name="description" rows="4" required></textarea></label>
+        <div id="submitMsg" class="form-msg"></div>
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit for Review</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page">
+    <div class="page-head">
+      <h1><i class="fa-solid fa-circle-info"></i> <span id="aboutTitle">About Bengaluru Utsav</span></h1>
+      <p>Bridging organizers and communities through culture.</p>
+    </div>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-card">
+          <i class="fa-solid fa-bullseye"></i>
+          <h3>Our Mission</h3>
+          <p id="aboutMission">To become the single trusted platform where every citizen can discover, share and celebrate local events — from ancient temple festivals to modern tech meetups.</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-eye"></i>
+          <h3>Our Vision</h3>
+          <p id="aboutVision">A culturally vibrant city where no event goes unnoticed and every community voice finds its audience.</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-heart"></i>
+          <h3>Our Values</h3>
+          <p id="aboutValues">Authenticity, inclusivity, and celebration of Karnataka's rich heritage — bringing together tradition and modernity.</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-users"></i>
+          <h3>For Organizers</h3>
+          <p>Publish your events for free, reach thousands of interested attendees, and manage responses effortlessly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="page">
+    <div class="page-head">
+      <h1><i class="fa-solid fa-envelope"></i> Contact & Feedback</h1>
+      <p>We'd love to hear from you.</p>
+    </div>
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div><i class="fa-solid fa-location-dot"></i><div><strong>Address</strong><p id="contactAddress">MG Road, Bengaluru, Karnataka 560001</p></div></div>
+          <div><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><p>+91 98450 12345</p></div></div>
+          <div><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><p id="contactEmail">hello@bengaluruutsav.in</p></div></div>
+          <div><i class="fa-solid fa-clock"></i><div><strong>Hours</strong><p>Mon–Sat, 9 AM – 7 PM</p></div></div>
+        </div>
+        <form id="feedbackForm" class="form-card">
+          <label>Your Name *<input type="text" name="name" required /></label>
+          <label>Email *<input type="email" name="email" required /></label>
+          <label>Rating *
+            <div class="star-rating" id="starRating">
+              <i class="fa-regular fa-star" data-val="1"></i>
+              <i class="fa-regular fa-star" data-val="2"></i>
+              <i class="fa-regular fa-star" data-val="3"></i>
+              <i class="fa-regular fa-star" data-val="4"></i>
+              <i class="fa-regular fa-star" data-val="5"></i>
+            </div>
+            <input type="hidden" name="rating" id="ratingVal" value="0" />
+          </label>
+          <label>Message *<textarea name="message" rows="4" required></textarea></label>
+          <div id="feedbackMsg" class="form-msg"></div>
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Feedback</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN LOGIN -->
+  <section id="admin" class="page">
+    <div class="page-head">
+      <h1><i class="fa-solid fa-user-shield"></i> Admin Login</h1>
+      <p>Restricted area — authorized personnel only.</p>
+    </div>
+    <div class="container">
+      <form id="adminLoginForm" class="form-card admin-login">
+        <i class="fa-solid fa-lock"></i>
+        <h2>Admin Portal</h2>
+        <label>Username<input type="text" id="adminUser" required /></label>
+        <label>Password<input type="password" id="adminPass" required /></label>
+        <div id="adminMsg" class="form-msg"></div>
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard</button>
+        <p class="auth-hint">Demo: <code>admin</code> / <code>Admin@123</code></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h3><i class="fa-solid fa-om"></i> <span id="footerBrand">Bengaluru Utsav</span></h3>
+      <p id="footerDesc">Your gateway to every celebration, festival and gathering in the city.</p>
+      <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#" data-section="home">Home</a>
+      <a href="#" data-section="explore">Explore Events</a>
+      <a href="#" data-section="festivals">Festivals</a>
+      <a href="#" data-section="calendar">Calendar</a>
+    </div>
+    <div>
+      <h4>For Organizers</h4>
+      <a href="#" data-section="submit">Submit Event</a>
+      <a href="#" data-section="admin">Admin Portal</a>
+      <a href="#" data-section="about">About Us</a>
+      <a href="#" data-section="contact">Contact</a>
+    </div>
+    <div>
+      <h4>Newsletter</h4>
+      <p>Get weekly event updates in your inbox.</p>
+      <form id="newsletterForm" class="newsletter">
+        <input type="email" placeholder="Your email" required />
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span id="footerBrandBottom">Bengaluru Utsav</span>. Made with <i class="fa-solid fa-heart"></i> in <span id="footerCity">Bengaluru</span>.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

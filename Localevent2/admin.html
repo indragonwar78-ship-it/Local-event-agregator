@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — Utsav</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+
+<aside class="admin-sidebar">
+  <div class="sidebar-brand">
+    <i class="fa-solid fa-om"></i>
+    <div>
+      <strong>Utsav Admin</strong>
+      <small>Management Panel</small>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" data-tab="overview" class="active"><i class="fa-solid fa-chart-pie"></i> Overview</a>
+    <a href="#" data-tab="events"><i class="fa-solid fa-calendar-check"></i> Manage Events</a>
+    <a href="#" data-tab="pending"><i class="fa-solid fa-hourglass-half"></i> Pending Approvals</a>
+    <a href="#" data-tab="add"><i class="fa-solid fa-plus-circle"></i> Add Event</a>
+    <a href="#" data-tab="categories"><i class="fa-solid fa-tags"></i> Categories</a>
+    <a href="#" data-tab="users"><i class="fa-solid fa-users"></i> Users</a>
+    <a href="#" data-tab="feedback"><i class="fa-solid fa-comments"></i> Feedback</a>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Site</a>
+    <a href="#" id="adminLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </div>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-topbar">
+    <h2 id="tabTitle">Overview</h2>
+    <div class="topbar-right">
+      <select id="adminCityFilter" class="lang-select">
+        <option value="">All Cities</option>
+        <option value="Bengaluru">Bengaluru</option>
+        <option value="Mysuru">Mysuru</option>
+      </select>
+      <span id="adminWelcome">Welcome, Admin</span>
+      <div class="admin-avatar"><i class="fa-solid fa-user-shield"></i></div>
+    </div>
+  </header>
+
+  <div class="admin-content">
+
+    <section class="admin-tab active" data-panel="overview">
+      <div class="stat-grid">
+        <div class="stat-card purple"><i class="fa-solid fa-calendar-days"></i><div><h3 id="sTotal">0</h3><p>Total Events</p></div></div>
+        <div class="stat-card green"><i class="fa-solid fa-circle-check"></i><div><h3 id="sApproved">0</h3><p>Approved</p></div></div>
+        <div class="stat-card orange"><i class="fa-solid fa-clock"></i><div><h3 id="sPending">0</h3><p>Pending</p></div></div>
+        <div class="stat-card red"><i class="fa-solid fa-circle-xmark"></i><div><h3 id="sRejected">0</h3><p>Rejected</p></div></div>
+        <div class="stat-card blue"><i class="fa-solid fa-city"></i><div><h3 id="sBengaluru">0</h3><p>Bengaluru Events</p></div></div>
+        <div class="stat-card gold"><i class="fa-solid fa-landmark"></i><div><h3 id="sMysuru">0</h3><p>Mysuru Events</p></div></div>
+      </div>
+      <div class="panel">
+        <h3>Recent Activity</h3>
+        <div id="recentActivity" class="activity-list"></div>
+      </div>
+    </section>
+
+    <section class="admin-tab" data-panel="events">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>All Events</h3>
+          <input type="text" id="adminSearchEvent" placeholder="Search events..." />
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Event</th><th>Date</th><th>City</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="eventsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-tab" data-panel="pending">
+      <div class="panel">
+        <h3>Pending Submissions</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Event</th><th>Organizer</th><th>Date</th><th>City</th><th>Actions</th></tr></thead>
+            <tbody id="pendingTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-tab" data-panel="add">
+      <div class="panel">
+        <h3 id="addEventTitle">Add New Event</h3>
+        <form id="adminEventForm" class="form-grid-2">
+          <input type="hidden" name="id" />
+          <label>Event Name *<input type="text" name="name" required /></label>
+          <label>Organizer *<input type="text" name="organizer" required /></label>
+          <label>Contact<input type="text" name="contact" /></label>
+          <label>Category *<select name="category" id="adminCatSelect" required></select></label>
+          <label>City *
+            <select name="city" required>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mysuru">Mysuru</option>
+            </select>
+          </label>
+          <label>Date *<input type="date" name="date" required /></label>
+          <label>Time *<input type="time" name="time" required /></label>
+          <label>Venue *<input type="text" name="venue" required /></label>
+          <label>Entry Fee<input type="text" name="fee" placeholder="Free or ₹500" /></label>
+          <label>Image URL<input type="url" name="image" /></label>
+          <label>Registration Link<input type="url" name="regLink" /></label>
+          <label>Status
+            <select name="status">
+              <option value="approved">Approved</option>
+              <option value="pending">Pending</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </label>
+          <label class="full">Description *<textarea name="description" rows="4" required></textarea></label>
+          <div id="adminEventMsg" class="form-msg full"></div>
+          <div class="full"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-save"></i> Save Event</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-tab" data-panel="categories">
+      <div class="panel">
+        <h3>Manage Categories</h3>
+        <form id="addCatForm" class="inline-form">
+          <input type="text" id="newCatName" placeholder="New category name" required />
+          <input type="text" id="newCatIcon" placeholder="Icon (e.g. fa-music)" />
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Add</button>
+        </form>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Icon</th><th>Name</th><th>Events</th><th>Actions</th></tr></thead>
+            <tbody id="categoriesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-tab" data-panel="users">
+      <div class="panel">
+        <h3>Registered Users</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Interests</th></tr></thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-tab" data-panel="feedback">
+      <div class="panel">
+        <h3>User Feedback</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Rating</th><th>Message</th><th>Date</th></tr></thead>
+            <tbody id="feedbackTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
